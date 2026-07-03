@@ -1,0 +1,9 @@
+/.classpath
+/.project
+/.settings
+/.idea
+/target
+/*.iml
+/.gradle/
+/build/
+/src/main/java/org/jooq/mcve/java/postgres
