@@ -12,10 +12,19 @@ val dbUsername = "postgres"
 val dbPassword = "postgres"
 
 dependencies {
-    jooqCodegen("org.postgresql:postgresql:42.7.11")
-    implementation("${group}:jooq:${version}")
-    implementation("org.testcontainers:postgresql:1.21.4")
-    implementation("org.postgresql:postgresql:42.7.11")
+    val postgresJdbcVersion = "42.7.11"
+    jooqCodegen("org.postgresql:postgresql:$postgresJdbcVersion")
+
+    implementation("org.jooq:jooq:3.21.6")
+
+    // Reactive stack used to reproduce the transactionPublisher commit-timing bug (#16401)
+    implementation("org.postgresql:r2dbc-postgresql:1.0.7.RELEASE")
+    implementation("io.projectreactor:reactor-core:3.7.4")
+
+    // JDBC driver: schema + seed setup inside the test
+    implementation("org.postgresql:postgresql:$postgresJdbcVersion")
+
+    testImplementation("org.testcontainers:postgresql:1.21.4")
     testImplementation("junit:junit:4.13.2")
 }
 
