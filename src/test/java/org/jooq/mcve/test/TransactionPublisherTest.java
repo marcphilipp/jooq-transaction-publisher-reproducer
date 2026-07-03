@@ -83,6 +83,7 @@ public class TransactionPublisherTest {
                 updateValue(txn.dsl(), id, newValue).flux()
                         .concatWith(Mono.delay(Duration.ofMillis(100)).then(Mono.empty())));
 
+        // Changing `Mono.from` to `Flux.from` below fixes the issue
         int downstreamValue = requireNonNull(Mono.from(transactionPublisher)
                 .then(selectValue(id))
                 .block());
